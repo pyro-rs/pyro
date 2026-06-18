@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pyro</title>
+  <meta name="description" content="Pyro is a Rust-native Python application runtime for backend services.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fcfcfc;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --surface: #ffffff;
+      --link: #0969da;
+      --code: #f6f8fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(860px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0 64px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 40px;
+      line-height: 1.1;
+      font-weight: 650;
+    }
+
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 0 0 20px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: var(--code);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .notice {
+      margin: 28px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .notice p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      main {
+        width: min(100% - 24px, 860px);
+        padding-top: 32px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pyro</h1>
+
+    <p>Pyro is a Rust-native Python application runtime for backend services.</p>
+
+    <p>The goal is a drop-in replacement for CPython on safe-mode, pure-Python backend applications: the same application code, the same upstream wheels, CPython-like behavior on supported workloads, and a smaller, memory-safe runtime built around production Rust components.</p>
+
+    <div class="notice">
+      <p>Pyro is in active development. The source is not published here yet.</p>
+    </div>
+
+    <h2>What Pyro Is</h2>
+
+    <p>Pyro targets backend applications that can run without arbitrary third-party C extensions. It is not a rewrite of Django, FastAPI, httpx, pydantic, or other ecosystem packages in Rust. Those packages should run as their real upstream wheels on the Pyro interpreter.</p>
+
+    <p>The runtime owns the interpreter and CPython-compatibility adapter layers, then delegates operating-system and standard-library work to mature components:</p>
+
+    <ul>
+      <li>Tokio for async I/O and scheduling</li>
+      <li><code>std::thread</code> and <code>std::sync</code> for threading primitives</li>
+      <li>libsqlite3 via Rust bindings for SQLite</li>
+      <li>serde_json, fancy-regex, TLS, DNS, and other focused libraries for stdlib surfaces</li>
+    </ul>
+
+    <p>The v1 release bar is CPython-compatible behavior for covered pure-Python backend workloads, with at least 2x speed and no more than 50% RSS on covered release benchmarks.</p>
+
+    <h2>Scope</h2>
+
+    <p>Pyro v1 is aimed at:</p>
+
+    <ul>
+      <li>Django ASGI applications</li>
+      <li>FastAPI and Starlette services</li>
+      <li>aiohttp and httpx clients</li>
+      <li>pure-Python build and packaging toolchains</li>
+      <li>self-contained install, lock, run, pack, doctor, and repl workflows without a system Python requirement</li>
+    </ul>
+
+    <p>Pyro v1 is not aimed at arbitrary native-extension workloads such as NumPy, pandas, Pillow, or cryptography-heavy applications unless a future safe provider exists.</p>
+
+    <h2>Status</h2>
+
+    <p>Development is currently private on the project's working forge. This public repository is a preview page while the runtime is prepared for source publication.</p>
+
+    <p>When the source opens here, the repository will move directly onto the active <code>main</code> branch and this frontpage will remain the entry point into the project docs.</p>
+
+    <h2>Availability</h2>
+
+    <p>Pyro is not ready for production use yet. Public source, installation instructions, release artifacts, and contribution guidance will be published here when the v1 compatibility and evidence gates are ready for wider review.</p>
+  </main>
+</body>
+</html>
