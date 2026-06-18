@@ -54,17 +54,6 @@ When the source opens here, the repository will move directly onto the active
 `main` branch and this frontpage will remain the entry point into the project
 docs.
 
-## Project Docs
-
-The detailed project material lives under `docs/`:
-
-- [Product roadmap](docs/roadmap.md)
-- [Architecture](docs/architecture.md)
-- [Compatibility and active work](docs/compatibility.md)
-- [Acceptance criteria status](docs/phase5-acceptance-status.md)
-- [When to use Pyro vs CPython](docs/when-to-use-pyro.md)
-- [AOT and deployment](docs/aot-and-deployment.md)
-
 ## Availability
 
 Pyro is not ready for production use yet. Public source, installation
